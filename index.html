@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Event Recap — Jeff Brown Yachts</title>
+<meta name="description" content="Recaps from Jeff Brown Yachts boat shows, concours, and owner rendezvous: photos and video from the day." />
+<link rel="icon" href="assets/jby_logo.svg" />
+<link rel="stylesheet" href="assets/fonts.css" />
+<link rel="stylesheet" href="assets/styles.css" />
+<style>
+/* ============================================================
+   EVENT GALLERY — COLLAGE (v5)
+   Same grid as the brand model page gallery (.ed / .gfig):
+   12 columns, 16px gap. Every item = Photo OR Video + a Size.
+     Large  .e-a     8/12 col, 16:9   (horizontal, feature)
+     Tall   .e-b     4/12 col, 4:5    (vertical)
+     Half   .e-c     6/12 col, 3:2    (horizontal, pair)
+     Wide   .e-wide  12/12 col, 21:9  (full-width break)
+     Reel   .e-r     4/12 col, 9:16   (vertical video, Reels / Shorts)
+   Pairing rule for a full row: Large+Tall, Tall+Large, Half+Half, Wide,
+   Reel+Reel+Reel (consecutive Reels are grouped into one row of 3).
+   ============================================================ */
+.evc{padding:8px 0 104px}
+.evc .wrap{max-width:var(--maxw)}
+.evc-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin:0 0 28px}
+.evc-head h2{font-family:'Mesmerize',sans-serif;font-weight:300;font-size:24px;line-height:30px;text-transform:uppercase;color:var(--ink)}
+.evc-head .evc-count{font-size:15px;color:#6b6b73;letter-spacing:.02em}
+
+.ed{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.ed .e-a{grid-column:span 8;aspect-ratio:16/9}
+.ed .e-b{grid-column:span 4;aspect-ratio:4/5}
+.ed .e-c{grid-column:span 6;aspect-ratio:3/2}
+.ed .e-wide{grid-column:span 12;aspect-ratio:21/9}
+/* Reels row: consecutive Reel items, 3 per row, 9:16 */
+.ed .reel-row{grid-column:span 12;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ed .e-r{aspect-ratio:9/16}
+/* Large + Tall in one row: let the tall tile match the large tile's height */
+.ed .e-a + .e-b{aspect-ratio:auto}
+.ed .e-b:has(+ .e-a){aspect-ratio:auto}
+
+.gfig{position:relative;overflow:hidden;border-radius:2px;margin:0;cursor:zoom-in;background:#e9edf1;display:block;width:100%;height:100%;padding:0;border:0;text-align:left;color:inherit;font:inherit}
+.gfig img,.gfig video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s var(--ease-out)}
+.gfig:hover img,.gfig:hover video{transform:scale(1.05)}
+.gfig:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.gfig figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:36px 20px 16px;color:#fff;font-family:'Mesmerize',sans-serif;font-weight:300;text-transform:uppercase;font-size:15px;background:linear-gradient(0deg,rgba(0,0,0,.62),transparent);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.gfig:hover figcaption,.gfig:focus-visible figcaption{opacity:1;transform:none}
+
+/* video tiles */
+.gfig.is-video{cursor:pointer}
+.gfig .g-play{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:2px;background:rgba(15,24,30,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;color:#fff;transition:background .25s}
+.gfig .g-play svg{width:24px;height:24px;margin-left:3px}
+.gfig:hover .g-play{background:rgba(15,24,30,.65)}
+.gfig .g-badge{position:absolute;z-index:3;top:14px;left:14px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;border-radius:2px;background:rgba(10,15,19,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.gfig .g-badge svg{width:12px;height:12px}
+
+/* reveal on scroll (same feel as model page) */
+.ed .gfig{opacity:0;transform:translateY(30px);transition:opacity 1.05s var(--ease-out),transform 1.05s var(--ease-out)}
+.ed .gfig.lx-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.ed .gfig{opacity:1;transform:none;transition:none}}
+
+/* lightbox: mp4 support on top of the shared styles */
+.lb-media video{max-width:min(90vw,1360px);max-height:82vh;display:block;border-radius:2px;background:#000}
+.lb-media .lb-frame.is-vert{width:auto;height:min(82vh,840px);aspect-ratio:9/16}
+.lb-count b{color:#fff;font-weight:400}
+.lb-cap{position:absolute;left:0;bottom:-42px;color:rgba(255,255,255,.82);font-family:'Mesmerize',sans-serif;font-weight:300;font-size:15px;text-transform:uppercase;letter-spacing:.04em;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* layout-spec overlay (prototype only) */
+.spec-toggle{position:fixed;z-index:1500;right:20px;bottom:20px;padding:11px 16px;border-radius:2px;border:0;background:var(--navy-ink);color:#fff;font-size:13px;letter-spacing:.04em;cursor:pointer;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.spec-toggle:hover{background:var(--navy-d)}
+.g-spec{display:none;position:absolute;z-index:4;right:10px;bottom:10px;padding:6px 9px;border-radius:2px;background:#fff;color:var(--navy-ink);font-size:12px;line-height:16px;font-weight:500;box-shadow:0 6px 18px -8px rgba(0,0,0,.5)}
+body.show-spec .g-spec{display:block}
+body.show-spec .gfig{outline:2px dashed rgba(65,100,123,.9);outline-offset:-2px}
+
+@media (max-width:860px){
+  .evc{padding:0 0 72px}
+  .ed{gap:10px}
+  .ed .e-a,.ed .e-c,.ed .e-wide{grid-column:span 12;aspect-ratio:3/2}
+  .ed .e-b,.ed .e-a + .e-b,.ed .e-b:has(+ .e-a){grid-column:span 12;aspect-ratio:4/5}
+  /* Reels on phones: swipeable strip, like a Reels feed */
+  .ed .reel-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);margin:0 calc(var(--pad) * -1);padding:0 var(--pad);scrollbar-width:none}
+  .ed .reel-row::-webkit-scrollbar{display:none}
+  .ed .reel-row .e-r{flex:0 0 68%;scroll-snap-align:start}
+  .gfig .g-play{width:52px;height:52px}
+  .evc-head{flex-direction:column;gap:4px;margin-bottom:18px}
+  .spec-toggle{right:12px;bottom:12px;padding:8px 11px;font-size:12px}
+}
+</style>
+</head>
+<body data-kc="events" data-hero="1">
+
+<div data-site-header></div>
+
+<!-- GRADIENT HERO + FLOATING COVER (unchanged) -->
+<section class="video-hero">
+  <div class="wrap">
+    <nav class="dh-crumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="index.html#all">JBY Journal</a></li><li class="sep">/</li>
+      <li><a href="index.html#events">Past Events</a></li><li class="sep">/</li>
+      <li aria-current="page" id="e-crumb">Event</li>
+    </ol></nav>
+  </div>
+</section>
+<div class="video-stage reveal in"><div class="videoframe"><img id="e-hero" src="" alt="" /></div></div>
+
+<!-- TITLE + META + DESCRIPTION (unchanged) -->
+<section class="video-body">
+  <div class="vb-inner">
+    <h1 id="e-title">Event Recap</h1>
+    <p class="v-sub" id="e-meta"></p>
+    <p class="v-desc-long" id="e-desc"></p>
+  </div>
+</section>
+
+<!-- NEW: ONE MIXED COLLAGE (photos + videos), replaces the two Photos / Videos sliders -->
+<section class="evc" aria-label="Event gallery">
+  <div class="wrap">
+    <div class="evc-head">
+      <h2>Gallery</h2>
+      <span class="evc-count" id="evc-count"></span>
+    </div>
+    <div class="ed" id="evc-grid"></div>
+  </div>
+</section>
+
+<div data-site-cta></div>
+<div data-site-footer></div>
+
+<button class="spec-toggle" type="button" id="spec-toggle">Show layout spec</button>
+
+<!-- LIGHTBOX (photo / mp4 / YouTube) -->
+<div class="lightbox" id="evc-lightbox" aria-hidden="true">
+  <button class="lb-btn lb-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 6-6 6 6 6"/></svg></button>
+  <button class="lb-btn lb-next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 6 6 6-6 6"/></svg></button>
+  <div class="lb-stage"><div class="lb-media"></div><span class="lb-cap"></span><span class="lb-count"></span></div>
+</div>
+
+<script>
+(function(){
+  var IMG = "assets/img/";
+  var E = {
+    "lake-tahoe":{t:"Lake Tahoe Concours d’Elegance",d:"Aug 2026",l:"Lake Tahoe",img:"ev_pebble.jpg",
+      desc:"When the Lake Tahoe Concours d'Elegance named Riva its 2026 Marque Class, Jeff Brown Yachts, Riva's exclusive West Coast dealer, marked the occasion with four days of events in Homewood. Highlights included an opening aperitivo, a Riva Owners Lounge, and a side-by-side display of the new Aquariva Special and a classic 1968 Super Florida. Jeff Brown closed the weekend by hosting an invitation-only Italian soirée."},
+    "san-diego":{t:"San Diego International Boat Show",d:"Jun 2026",l:"San Diego, CA",img:"marina-sandiego.jpg",
+      desc:"Jeff Brown Yachts returned to the San Diego International Boat Show on our home waters at Shelter Island, with a curated line-up of the brands we represent and our specialists on hand throughout the show."},
+    "fort-lauderdale":{t:"Fort Lauderdale International Boat Show",d:"Oct 2025",l:"Fort Lauderdale, FL",img:"event_flibs.jpg",
+      desc:"A standout week for Jeff Brown Yachts at the world's largest in-water boat show, with private tours across the fleet and our team on the docks throughout."},
+    "sausalito":{t:"Sausalito Boat Show (4th Annual)",d:"Sep 2025",l:"Sausalito, CA",img:"ev_sausalito.jpg",
+      desc:"Jeff Brown Yachts joined the 4th Annual Sausalito Boat Show at Clipper Yacht Harbor on the bay, with Axopar and BRABUS on the water for the weekend."}
+  };
+
+  /* ---- Gallery items, in CMS order. Each item: type (photo|video) + size (large|tall|half|wide).
+          video.src  = uploaded MP4 (plays muted in the tile, with sound in the lightbox)
+          video.yt   = YouTube ID (poster in the tile, plays in the lightbox)
+          size "reel" = vertical 9:16 video (MP4 or YouTube Shorts); 3 in a row            ---- */
+  var GALLERY = [
+    {type:"video", size:"large", src:"assets/video/hover.mp4", poster:"g-brand-riva.jpg", cap:"On the water at Homewood"},
+    {type:"photo", size:"tall",  src:"g-lifestyle-expertise.jpg", cap:"Riva Owners Lounge"},
+    {type:"photo", size:"half",  src:"consult-overlook.jpg", cap:"Opening aperitivo"},
+    {type:"video", size:"half",  yt:"w0ptcR-tTSQ", poster:"brand-pershing.jpg", cap:"Riva brand film"},
+    {type:"photo", size:"tall",  src:"ev_riva.jpg", cap:"Aquariva Special"},
+    {type:"photo", size:"large", src:"g-hero-home.jpg", cap:"The JBY team in Homewood"},
+    {type:"photo", size:"wide",  src:"g-lifestyle-legacy.jpg", cap:"Lake Tahoe at golden hour"},
+    {type:"video", size:"reel",  src:"assets/video/reel-1.mp4", poster:"reel-1.jpg", cap:"Aquariva Special walk-around"},
+    {type:"video", size:"reel",  src:"assets/video/reel-2.mp4", poster:"reel-2.jpg", cap:"Behind the wheel"},
+    {type:"video", size:"reel",  src:"assets/video/reel-3.mp4", poster:"reel-3.jpg", cap:"Golden hour run"},
+    {type:"photo", size:"half",  src:"brand-wally.jpg", cap:"Fleet display"},
+    {type:"photo", size:"half",  src:"card_crew.jpg", cap:"JBY team on the dock"},
+    {type:"photo", size:"large", src:"g-lifestyle-discretion.jpg", cap:"Italian soirée"},
+    {type:"video", size:"tall",  yt:"dWhl8WauQQw", poster:"ev_sausalito.jpg", cap:"Weekend recap"}
+  ];
+  var SIZE = {large:{c:"e-a",l:"Large · 8/12 · 16:9"}, tall:{c:"e-b",l:"Tall · 4/12 · 4:5"}, half:{c:"e-c",l:"Half · 6/12 · 3:2"}, wide:{c:"e-wide",l:"Wide · 12/12 · 21:9"}, reel:{c:"e-r",l:"Reel · 4/12 · 9:16"}};
+
+  function param(n){ var m=new RegExp("[?&]"+n+"=([^&]+)").exec(location.search); return m?decodeURIComponent(m[1]):""; }
+  var slug = param("e"); if(!E[slug]) slug = "lake-tahoe";
+  var e = E[slug];
+  document.getElementById("e-hero").src = IMG+e.img;
+  document.getElementById("e-crumb").textContent = e.t;
+  document.getElementById("e-title").textContent = e.t;
+  document.getElementById("e-meta").textContent = e.d + " · " + e.l;
+  document.getElementById("e-desc").textContent = e.desc;
+  document.title = e.t + " — Jeff Brown Yachts";
+
+  /* ---- render collage ---- */
+  var playSvg = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  var nP = 0, nV = 0;
+  var tilesHtml = GALLERY.map(function(it,i){
+    var s = SIZE[it.size] || SIZE.half, media, extra = "";
+    if(it.type === "video"){
+      nV++;
+      if(it.src){
+        media = '<video src="'+it.src+'" poster="'+IMG+it.poster+'" muted loop playsinline preload="metadata"></video>';
+      } else {
+        media = '<img src="'+IMG+it.poster+'" alt="" loading="lazy" />';
+      }
+      extra = '<span class="g-badge">'+playSvg+'Video</span><span class="g-play">'+playSvg+'</span>';
+    } else {
+      nP++;
+      media = '<img src="'+IMG+it.src+'" alt="'+(it.cap||"")+'" loading="lazy" />';
+    }
+    return '<button type="button" class="gfig '+s.c+(it.type==="video"?" is-video":"")+'" data-i="'+i+'" aria-label="'+(it.type==="video"?"Play video: ":"Open photo: ")+(it.cap||"")+'">'
+      + media + extra
+      + (it.cap ? '<figcaption>'+it.cap+'</figcaption>' : '')
+      + '<span class="g-spec">'+(it.type==="video"?(it.src?"Video (MP4)":"Video (YouTube)"):"Photo")+' · '+s.l+'</span>'
+      + '</button>';
+  });
+  var html = "", inReel = false;
+  GALLERY.forEach(function(it,i){
+    var r = it.size === "reel";
+    if(r && !inReel){ html += '<div class="reel-row">'; inReel = true; }
+    if(!r && inReel){ html += '</div>'; inReel = false; }
+    html += tilesHtml[i];
+  });
+  if(inReel) html += '</div>';
+  var grid = document.getElementById("evc-grid");
+  grid.innerHTML = html;
+  document.getElementById("evc-count").textContent = nP+" photos · "+nV+" videos";
+
+  /* ---- reveal + autoplay MP4 tiles only while visible ---- */
+  var tiles = [].slice.call(grid.querySelectorAll(".gfig"));
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(ents){
+      ents.forEach(function(en){
+        if(en.isIntersecting) en.target.classList.add("lx-in");
+        var v = en.target.querySelector("video");
+        if(v){ if(en.isIntersecting){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); } else v.pause(); }
+      });
+    },{threshold:0.15});
+    tiles.forEach(function(t){ io.observe(t); });
+  } else { tiles.forEach(function(t){ t.classList.add("lx-in"); }); }
+
+  /* ---- lightbox ---- */
+  var lb = document.getElementById("evc-lightbox"), media = lb.querySelector(".lb-media"),
+      count = lb.querySelector(".lb-count"), cap = lb.querySelector(".lb-cap"), idx = 0;
+  function render(){
+    var it = GALLERY[idx];
+    if(it.type === "video" && it.yt){
+      media.innerHTML = '<div class="lb-frame'+(it.size==="reel"?" is-vert":"")+'"><iframe src="https://www.youtube.com/embed/'+it.yt+'?rel=0&autoplay=1" title="'+(it.cap||"Video")+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+    } else if(it.type === "video"){
+      media.innerHTML = '<video src="'+it.src+'" poster="'+IMG+it.poster+'" controls autoplay playsinline></video>';
+    } else {
+      media.innerHTML = '<img src="'+IMG+it.src+'" alt="'+(it.cap||"")+'" />';
+    }
+    cap.textContent = it.cap || "";
+    count.innerHTML = '<b>'+(idx+1)+'</b><span class="lb-of"> / '+GALLERY.length+'</span>';
+  }
+  function open(i){ idx=i; render(); lb.classList.add("open"); lb.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; }
+  function close(){ lb.classList.remove("open"); lb.setAttribute("aria-hidden","true"); media.innerHTML=""; document.body.style.overflow=""; }
+  function go(d){ idx=(idx+d+GALLERY.length)%GALLERY.length; render(); }
+  tiles.forEach(function(t){ t.addEventListener("click", function(){ open(+t.getAttribute("data-i")); }); });
+  lb.querySelector(".lb-close").addEventListener("click", close);
+  lb.querySelector(".lb-prev").addEventListener("click", function(){ go(-1); });
+  lb.querySelector(".lb-next").addEventListener("click", function(){ go(1); });
+  lb.addEventListener("click", function(ev){ var t=ev.target; if(t===lb||t===media||t.classList.contains("lb-stage")) close(); });
+  document.addEventListener("keydown", function(ev){
+    if(!lb.classList.contains("open")) return;
+    if(ev.key==="Escape") close(); else if(ev.key==="ArrowLeft") go(-1); else if(ev.key==="ArrowRight") go(1);
+  });
+
+  /* ---- prototype-only: show the size/type of each tile ---- */
+  var st = document.getElementById("spec-toggle");
+  st.addEventListener("click", function(){
+    var on = document.body.classList.toggle("show-spec");
+    st.textContent = on ? "Hide layout spec" : "Show layout spec";
+  });
+})();
+</script>
+<script src="assets/app.js"></script>
+</body>
+</html>
